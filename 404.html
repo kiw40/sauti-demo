@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Sauti</title>
+    <script>
+      (function () {
+        var base = "/sauti-demo/";
+        var path = location.pathname;
+        var rest = path.indexOf(base) === 0 ? path.slice(base.length) : path.replace(/^\/+/, "");
+        rest = rest.replace(/\/+$/, "");
+        if (!rest || /\.[a-z0-9]+$/i.test(rest)) return;
+        var hash = rest.split("/").filter(Boolean).map(function (part) {
+          return encodeURIComponent(decodeURIComponent(part));
+        }).join("/");
+        location.replace(base + location.search + "#/" + hash);
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Opening Sauti…</p>
+  </body>
+</html>
