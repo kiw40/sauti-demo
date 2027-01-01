@@ -22,7 +22,7 @@
     />
     <script src="./config.js"></script>
     <title>Worth</title>
-    <style>html,body{color:#1c1915;background:#f6f3ee;margin:0}#worth-boot{z-index:9999;color:#1c1915;text-align:center;background:#f6f3ee;justify-content:center;align-items:center;padding:24px;font-family:Georgia,Times New Roman,serif;display:flex;position:fixed;top:0;bottom:0;left:0;right:0}#worth-boot .worth-boot-mark{color:#fff;background:#1c1915;border-radius:18px;width:72px;height:72px;margin:0 auto 16px;font:700 42px/72px Georgia,Times New Roman,serif}#worth-boot h1{margin:0 0 8px;font-size:32px;font-weight:700}#worth-boot p{color:#6d675f;margin:0;font:16px/1.45 Segoe UI,sans-serif}#worth-boot .worth-boot-actions{margin-top:18px}#worth-boot button{color:#fff;background:#1c1915;border:0;border-radius:999px;width:100%;max-width:280px;margin:8px auto 0;padding:12px 16px;font:600 15px/1.2 Segoe UI,sans-serif;display:block}#worth-boot button.worth-boot-secondary{color:#1c1915;background:#fff;box-shadow:inset 0 0 0 1px #1c191529}#worth-boot .worth-boot-error{color:#6d675f;word-break:break-word;max-width:320px;margin:10px auto 0;font:13px/1.4 Segoe UI,sans-serif}html.worth-ready #worth-boot{display:none}</style>
+    <style>html,body{color:#1c1915;background:#f6f3ee;margin:0}#worth-boot{z-index:9999;color:#1c1915;text-align:center;background:#f6f3ee;justify-content:center;align-items:center;padding:24px;font-family:Georgia,Times New Roman,serif;display:flex;position:fixed;top:0;bottom:0;left:0;right:0}#worth-boot .worth-boot-mark{color:#fff;background:#1c1915;border-radius:18px;place-items:center;width:72px;height:72px;margin:0 auto 16px;display:grid}#worth-boot .worth-boot-mark svg{width:48px;height:42px;display:block}#worth-boot h1{margin:0 0 8px;font-size:32px;font-weight:700}#worth-boot p{color:#6d675f;margin:0;font:16px/1.45 Segoe UI,sans-serif}#worth-boot .worth-boot-actions{margin-top:18px}#worth-boot button{color:#fff;background:#1c1915;border:0;border-radius:999px;width:100%;max-width:280px;margin:8px auto 0;padding:12px 16px;font:600 15px/1.2 Segoe UI,sans-serif;display:block}#worth-boot button.worth-boot-secondary{color:#1c1915;background:#fff;box-shadow:inset 0 0 0 1px #1c191529}#worth-boot .worth-boot-error{color:#6d675f;word-break:break-word;max-width:320px;margin:10px auto 0;font:13px/1.4 Segoe UI,sans-serif}html.worth-ready #worth-boot{display:none}</style>
     <script>
       (function () {
         var mounted = false;
@@ -66,7 +66,7 @@
           var node = bootNode();
           if (!node) return;
           var text = message ? String(message) : "The app did not start.";
-          node.innerHTML = '<div><div class="worth-boot-mark">W</div><h1>Something went wrong.</h1><p>Reload, or clear the saved files and reload.</p><p class="worth-boot-error"></p><div class="worth-boot-actions"><button type="button" id="worth-reload">Reload</button><button type="button" class="worth-boot-secondary" id="worth-reset">Clear cache and reload</button></div></div>';
+          node.innerHTML = '<div><div class="worth-boot-mark"><svg viewBox="188 230 650 556" aria-hidden="true"><polygon fill="currentColor" points="208.0,255.5 354.0,649.2 294.0,768.0 398.5,767.9 498.5,631.5 529.5,592.0 642.9,768.2 736.5,768.0 675.2,649.8 820.1,248.0 565.6,528.5 412.5,690.8 513.7,504.5 534.8,540.5 600.0,472.2 514.7,313.9 421.7,489.7 205.1,247.5"/></svg></div><h1>Something went wrong.</h1><p>Reload, or clear the saved files and reload.</p><p class="worth-boot-error"></p><div class="worth-boot-actions"><button type="button" id="worth-reload">Reload</button><button type="button" class="worth-boot-secondary" id="worth-reset">Clear cache and reload</button></div></div>';
           var detail = node.querySelector(".worth-boot-error");
           if (detail) detail.textContent = text;
           var reload = document.getElementById("worth-reload");
@@ -136,7 +136,7 @@
         var search = location.search || "";
         if (/(?:^\?|&)reset=1(?:&|$)/.test(search)) {
           var node = bootNode();
-          if (node) node.innerHTML = '<div><div class="worth-boot-mark">W</div><h1>Worth</h1><p>Clearing saved files…</p></div>';
+          if (node) node.innerHTML = '<div><div class="worth-boot-mark"><svg viewBox="188 230 650 556" aria-hidden="true"><polygon fill="currentColor" points="208.0,255.5 354.0,649.2 294.0,768.0 398.5,767.9 498.5,631.5 529.5,592.0 642.9,768.2 736.5,768.0 675.2,649.8 820.1,248.0 565.6,528.5 412.5,690.8 513.7,504.5 534.8,540.5 600.0,472.2 514.7,313.9 421.7,489.7 205.1,247.5"/></svg></div><h1>Worth</h1><p>Clearing saved files…</p></div>';
           clearCaches(reloadClean);
           return;
         }
@@ -145,15 +145,15 @@
         else startWatch();
       })();
     </script>
-    <script type="module" crossorigin src="/sauti-demo/assets/index-BgaPSR8D.js"></script>
-    <link rel="stylesheet" crossorigin href="/sauti-demo/assets/index-CL8n700A.css">
+    <script type="module" crossorigin src="/sauti-demo/assets/index-Bp5IoW8B.js"></script>
+    <link rel="stylesheet" crossorigin href="/sauti-demo/assets/index-Cdcl5TUh.css">
     <script type="module">import'data:text/javascript,if(!import.meta.resolve)throw Error("import.meta.resolve not supported")';import.meta.url;import("_").catch(()=>1);(async function*(){})().next();window.__vite_is_modern_browser=true</script>
     <script type="module">!function(){if(window.__vite_is_modern_browser===true)return;console.warn("vite: loading legacy chunks, syntax error above and the same error below should be ignored");var e=document.getElementById("vite-legacy-polyfill");if(!e||"SCRIPT"!=e.tagName)for(var t=document.getElementsByTagName("script"),n=t.length;n--;){if(t[n].id=='vite-legacy-polyfill'){e=t[n];break}}var s=document.createElement("script");s.src=e.src,s.onload=function(){!function(){var e=document.getElementById('vite-legacy-entry');if(!e||"SCRIPT"!=e.tagName)for(var t=document.getElementsByTagName("script"),n=t.length;n--;){if(t[n].id=='vite-legacy-entry'){e=t[n];break}}System.import(e.getAttribute('data-src'))}()},document.body.appendChild(s)}();</script>
   <link rel="manifest" href="/sauti-demo/manifest.webmanifest"></head>
   <body>
     <div id="worth-boot">
       <div>
-        <div class="worth-boot-mark">W</div>
+        <div class="worth-boot-mark"><svg viewBox="188 230 650 556" aria-hidden="true"><polygon fill="currentColor" points="208.0,255.5 354.0,649.2 294.0,768.0 398.5,767.9 498.5,631.5 529.5,592.0 642.9,768.2 736.5,768.0 675.2,649.8 820.1,248.0 565.6,528.5 412.5,690.8 513.7,504.5 534.8,540.5 600.0,472.2 514.7,313.9 421.7,489.7 205.1,247.5"/></svg></div>
         <h1>Worth</h1>
         <p>where good minds meet.</p>
       </div>
@@ -161,6 +161,6 @@
     <div id="root"></div>
     <script nomodule>!function(){var e=document,t=e.createElement("script");if(!("noModule"in t)&&"onbeforeload"in t){var n=!1;e.addEventListener("beforeload",(function(e){if(e.target===t)n=!0;else if(!e.target.hasAttribute("nomodule")||!n)return;e.preventDefault()}),!0),t.type="module",t.src=".",e.head.appendChild(t),t.remove()}}();</script>
     <script nomodule crossorigin id="vite-legacy-polyfill" src="/sauti-demo/assets/polyfills-legacy-BsKWBByz.js"></script>
-    <script nomodule crossorigin id="vite-legacy-entry" data-src="/sauti-demo/assets/index-legacy-D5hqQgn0.js">!function(){var e=document.getElementById('vite-legacy-entry');if(!e||"SCRIPT"!=e.tagName)for(var t=document.getElementsByTagName("script"),n=t.length;n--;){if(t[n].id=='vite-legacy-entry'){e=t[n];break}}System.import(e.getAttribute('data-src'))}()</script>
+    <script nomodule crossorigin id="vite-legacy-entry" data-src="/sauti-demo/assets/index-legacy-1XM-7O76.js">!function(){var e=document.getElementById('vite-legacy-entry');if(!e||"SCRIPT"!=e.tagName)for(var t=document.getElementsByTagName("script"),n=t.length;n--;){if(t[n].id=='vite-legacy-entry'){e=t[n];break}}System.import(e.getAttribute('data-src'))}()</script>
   </body>
 </html>
