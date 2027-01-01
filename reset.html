@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Worth</title>
+    <style>
+      html, body { margin: 0; min-height: 100%; background: #F6F3EE; color: #1C1915; font-family: Georgia, "Times New Roman", serif; }
+      main { min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; }
+      .mark { width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 18px; background: #1C1915; color: #fff; font: 700 42px/72px Georgia, serif; }
+      p { font: 16px/1.45 "Segoe UI", sans-serif; color: #6d675f; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div>
+        <div class="mark">W</div>
+        <h1>Worth</h1>
+        <p>Clearing saved files…</p>
+      </div>
+    </main>
+    <script>
+      (function () {
+        function go() { location.replace("./"); }
+        var left = 2;
+        function step() { left -= 1; if (left <= 0) go(); }
+        try {
+          if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+            navigator.serviceWorker.getRegistrations().then(function (regs) {
+              return Promise.all(regs.map(function (reg) { return reg.unregister(); }));
+            }).then(step, step);
+          } else step();
+        } catch (err) { step(); }
+        try {
+          if (window.caches && caches.keys) {
+            caches.keys().then(function (keys) {
+              return Promise.all(keys.map(function (key) { return caches.delete(key); }));
+            }).then(step, step);
+          } else step();
+        } catch (err) { step(); }
+        setTimeout(go, 4000);
+      })();
+    </script>
+  </body>
+</html>
